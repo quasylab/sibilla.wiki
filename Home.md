@@ -7,3 +7,7 @@ The framework is structured in three main packages:
 
 Sibilla is not based on a specific formalism. Indeed, thanks to the use of recurrent patterns, all the packages can be easily extended with new features.
 
+## Documentation
+1. Getting Started Guide
+2. [Sibilla Video Demo](http://quasylab.unicam.it/sibilla/demoVideo.mp4)
+
