@@ -1,5 +1,5 @@
 Sibilla is a Java framework designed to support analysis of Collective Adaptive Systems. These are systems composed by a large set of interactive agents that cooperate and compete to reach local and global goals.
-%
+
 The framework is structured in three main packages:
 * a _simulation package_, supporting system simulation;
 * an _analysis package_, implementing analysis techniques based on statistical model checking;
