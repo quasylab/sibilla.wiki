@@ -1,9 +1,10 @@
 In this section, we present a list of all the publications that include the Sibilla framework or it is used as a simulation tool.
 
-If you use Sibilla in any way, please let us know by sending an e-mail to [infocs@unicam.it](mailto:infocs@unicam.it)
+If you use Sibilla in any way in your research, please let us know by sending an e-mail to [infocs@unicam.it](mailto:infocs@unicam.it)
 
 # List of Papers about Sibilla
 
+* [Del Giudice, N., Matteucci, L., Quadrini, M., Rehman, A., & Loreti, M. (2022). Sibilla: A Tool for Reasoning about Collective Systems. In International Conference on Coordination Languages and Models (pp. 92-98). Springer, Cham.](https://link.springer.com/chapter/10.1007/978-3-031-08143-9_6) 
 
 
 # List of Papers that use Sibilla
