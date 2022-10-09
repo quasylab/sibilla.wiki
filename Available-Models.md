@@ -1,4 +1,2 @@
 TODO
 
-# Population Model
-TODO
