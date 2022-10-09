@@ -1,6 +1,7 @@
 * [Home Page](https://github.com/quasylab/sibilla/wiki)
 * [How to Install](https://github.com/quasylab/sibilla/wiki/How-to-Install)
 * [Work with Sibilla](https://github.com/quasylab/sibilla/wiki/Work-with-Sibilla)
+  * [Sibilla Shell](https://github.com/quasylab/sibilla/wiki/Sibilla-Shell)
 * [Available Models](https://github.com/quasylab/sibilla/wiki/Available-Models)
   * [Markov Chain](https://github.com/quasylab/sibilla/wiki/Markov-Chain)
   * [Population Models](https://github.com/quasylab/sibilla/wiki/Population-Model)
