@@ -2,8 +2,16 @@ Sibilla Shell is a _command line interpreter_ that can be used to interact with 
 
 # Start Sibilla Shell
 
-To run the shell one needs to execute the script `sshell` (or `sshell.bat`) in the folder `shell/build/install/sshell/bin.`
+To run the shell one needs to execute the script `sshell` (or `sshell.bat`) in the folder `shell/build/install/sshell/bin`.
+A command line interpreter should open, ready to work.
 
 # Use Sibilla Shell
+
+
+| Command Name        | Description                                                     |  
+|---------------------|-----------------------------------------------------------------|
+| `modules`           | This command shows the list of available modules                |
+| `module <name>`     | This command loads the module with the given name               |
+|                     |                                                                 |   
 
 TODO
