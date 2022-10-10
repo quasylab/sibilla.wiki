@@ -7,4 +7,5 @@
 * [Available Models](https://github.com/quasylab/sibilla/wiki/Available-Models)
   * [Markov Chain](https://github.com/quasylab/sibilla/wiki/Markov-Chain)
   * [Population Models](https://github.com/quasylab/sibilla/wiki/Population-Model)
+  * [SLAM](https://github.com/quasylab/sibilla/wiki/SLAM)
 * [Paper about Sibilla](https://github.com/quasylab/sibilla/wiki/Paper-about-Sibilla)
