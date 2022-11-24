@@ -12,9 +12,9 @@ A [Population Model](https://www.sciencedirect.com/science/article/pii/S01665316
 In this section, we can find different examples that shows how Population Model specifications works.
 
 The available case studies are:
-* _SEIR_: a model based on infections and transmission.
-* _Repressilator_: a network of three genes that repress between each other.
-* _Predator-Prey_: a scenario where prey have to run away from predators.
+* _[SEIR](https://github.com/quasylab/sibilla/wiki/Population-Model#seir)_: a model based on infections and transmission.
+* _[Repressilator](https://github.com/quasylab/sibilla/wiki/Population-Model#repressilator)_: a network of three genes that repress between each other.
+* _[Predator-Prey](https://github.com/quasylab/sibilla/wiki/Population-Model#predator-prey)_: a scenario where prey have to run away from predators.
 
 ## SEIR 
 
