@@ -1,9 +1,11 @@
 Sibilla Shell is a _command line interpreter_ that can be used to interact with the Sibilla core modules and permits performing all the available analysis. This front end can be either used interactively or in a _batch mode_ to execute saved scripts.
 
-# Start Sibilla Shell
+To use this front-end, the [installation of Sibilla](https://github.com/quasylab/sibilla/wiki/How-to-Install) on the host is required.
 
-To run the shell one needs to execute the script `sshell` (or `sshell.bat`) in the folder `shell/build/install/sshell/bin`.
-A command line interpreter should open, ready to work.
+# Start Sibilla Shell
+To use Sibilla Shell via CLI, go to folder `shell/build/install/sshell/bin` in the terminal and then type `sh sshell`.
+
+A command line interpreter should open, along with the string `Simulation environment created`. Now the shell is ready to work.
 
 # Use Sibilla Shell
 
