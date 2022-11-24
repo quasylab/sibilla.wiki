@@ -1,4 +1,4 @@
-The simplest way to download \sibilla{} is to clone the repository locally by executing in a shell via the following command
+The simplest way to download Sibilla is to clone the repository locally by executing in a shell via the following command
 
 ```
 git clone https://github.com/quasylab/sibilla.git
@@ -12,7 +12,5 @@ cd sibilla
 ./gradlew build
 ./gradlew installDist
 ```
-
-
 
 The compiled tool will be available in the folder `shell/build/install/sshell`.
