@@ -15,6 +15,14 @@ The available case studies are:
 
 ## SEIR 
 
+We consider a classical epidemic example: the _SEIR Model_. The goal of the model is to represent the spread of an infection disease. The model consists of four species (or compartments).
+
+The species _S_ stands for susceptible, _E_ for exposed, _I_ for infected and finally _R_ for recovered.
+
+In this model, a susceptible individual, when it meets an infected one, becomes exposed. Then it will become infected and at the end, after a certain rate, will recover from the illness.
+
+The example is available at [the following link](https://colab.research.google.com/drive/12dahL97HbtxPltdEqw1Fu2yRjQcYHqZa?usp=sharing)
+
 ## Repressilator
 
 A _Repressilator_ is a structure, artificial or natural, that regulates itself through a feedback loop with at least three genes. Each gene is tasked to repress one of the others, in a "rock-paper-scissors" mechanism.
