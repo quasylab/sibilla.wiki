@@ -8,4 +8,5 @@
   * [LIO](https://github.com/quasylab/sibilla/wiki/LIO)
   * [Population Models](https://github.com/quasylab/sibilla/wiki/Population-Model)
   * [SLAM](https://github.com/quasylab/sibilla/wiki/SLAM)
+  * [YODA](https://github.com/quasylab/sibilla/wiki/YODA)
 * [Paper about Sibilla](https://github.com/quasylab/sibilla/wiki/Paper-about-Sibilla)
