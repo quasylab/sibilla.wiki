@@ -11,4 +11,5 @@ The available case studies are:
 * _Robotic Scenario_: a model where robots have to reach a goal area while avoiding obstacles.
 
 ## Robotic Scenario
-TODO
+
+[Robotic Scenario on Colab](https://colab.research.google.com/drive/1-mf7h9-Qps3_da_TpY_hAW9IRvbGuyef?usp=sharing)
