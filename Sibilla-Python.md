@@ -56,5 +56,15 @@ sr.set_deadline(20)
 sr.set_dt(0.5)
 sr.set_replica(100)
 sim_res = sr.simulate("test")
-
 ```
+
+# Use Sibilla Python
+
+In the following table, a detailed list of methods that are provided:
+
+| Command Name                                                         | Description                                                                                                                                                                                                                                                                           |
+|----------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `get_modules()` | Return an array with the names of all enabled modules.
+| `load_module()` | Load the module with the given name.
+| `load_from_file()` | Load a specification from file.
+
