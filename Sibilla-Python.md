@@ -61,7 +61,6 @@ sim_res = sr.simulate("test")
 # Use Sibilla Python
 
 In the following table, a detailed list of methods that are provided:
-
 |                                                             Method Name                                                            	|                                                                                                                  Description                                                                                                                  	|
 |:----------------------------------------------------------------------------------------------------------------------------------:	|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:	|
 | get_modules()                                                                                                                      	| Return an array with the names of all enabled modules.                                                                                                                                                                                        	|
@@ -108,5 +107,4 @@ In the following table, a detailed list of methods that are provided:
 | print_data(label: str)                                                                                                             	| Return a string with the statistics collected by a labeled stimulation.                                                                                                                                                                       	|
 | get_predicates(self)                                                                                                               	| Returns an array of all the predicates of the model                                                                                                                                                                                           	|
 | evaluate_reachability( goal: str, delta:float = 0.01, epsilon:float = 0.01, condition: str = None, monitor:SimulationMonitor=None) 	| Evaluate the probability to reach a certain state                                                                                                                                                                                             	|
-
 
