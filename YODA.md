@@ -1,6 +1,6 @@
-Sibilla provides a module that simplifies the specification of population models.
+Sibilla provides a module that simplifies the specification of YODA models.
 
-A [YODA model](https://ieeexplore.ieee.org/abstract/document/9935092) is...
+A [YODA model](https://ieeexplore.ieee.org/abstract/document/9935092) is agent description language where the focus is on the intercommunication between agents and environment. The former is defined in term of 1) state, 2) observations, 3) set of actions, and 4) behaviour. In YODA, observations are provided by the system.
 
 
 ***
@@ -8,8 +8,13 @@ A [YODA model](https://ieeexplore.ieee.org/abstract/document/9935092) is...
 In this section, we can find different examples that shows how YODA models work.
 
 The available case studies are:
-* _Robotic Scenario_: a model where robots have to reach a goal area while avoiding obstacles.
+* [_Robotic Scenario_](https://github.com/quasylab/sibilla/wiki/YODA#robotic-scenario): a model where robots have to reach a goal area while avoiding obstacles.
 
 ## Robotic Scenario
+In our Robotic Scenario, a robot (the agent) has to reach a goal area located on the opposite side of its starting row. 
 
-[Robotic Scenario on Colab](https://colab.research.google.com/drive/1-mf7h9-Qps3_da_TpY_hAW9IRvbGuyef?usp=sharing)
+The robot moves inside a grid environment, while avoiding obstacles randomly distributed in the area.
+
+In this case, the robot has a non-deterministic behaviour and when a obstacle is met, it may equally decide to go to its right or left. Otherwise, the robot will keep moving forward.
+
+The example is available at [the following link](https://colab.research.google.com/drive/1-mf7h9-Qps3_da_TpY_hAW9IRvbGuyef?usp=sharing).
