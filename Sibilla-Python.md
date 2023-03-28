@@ -19,4 +19,42 @@ os.environ["SSHELL_PATH"]="/content/sibilla/shell/build/install/sshell/"
 import sibilla
 ```
 
-and that’s it, you are ready to use Sibilla. You can try yourself at [the following link](https://colab.research.google.com/drive/12dahL97HbtxPltdEqw1Fu2yRjQcYHqZa?usp=sharing), which considers a [Population Model](https://github.com/quasylab/sibilla/wiki/Population-Model)
+and that’s it, you are ready to use Sibilla. You can try yourself at [the following link](https://colab.research.google.com/drive/12dahL97HbtxPltdEqw1Fu2yRjQcYHqZa?usp=sharing), which considers a [Population Model](https://github.com/quasylab/sibilla/wiki/Population-Model).
+
+# Start Sibilla Python on your Machine
+
+Eventually you can install the Sibilla Python package in your own machine. To do that follow that, after the framework installation, the user should go via CLI into the folder `shell/build/install/sshell/scripts/sibilla_py` and type:
+
+```
+pip install .
+```
+
+It is important to set the environment variable SSHELL PATH as follows
+
+```
+export SSHELL_PATH=/path/repository/sibilla/shell/build/install/sshell
+```
+
+for *nix Systems,
+
+```
+setx SSHELL_PATH "\path\repository\sibilla\shell\build\install\sshell" /M
+```
+
+for Windows Systems.
+
+Below is a simple example of a python script where the seir model is simulated.
+```
+import sibilla
+
+sr = sibilla.SibillaRuntime()
+sr.load_module("population")
+sr.load_from_file("seir.pm")
+sr.set_configuration("initial_2")
+sr.add_all_measures()
+sr.set_deadline(20)
+sr.set_dt(0.5)
+sr.set_replica(100)
+sim_res = sr.simulate("test")
+
+```
