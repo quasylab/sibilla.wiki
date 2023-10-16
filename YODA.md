@@ -1,7 +1,8 @@
 Sibilla provides a module that simplifies the specification of YODA models.
 
-A [YODA model](https://ieeexplore.ieee.org/abstract/document/9935092) is agent description language where the focus is on the intercommunication between agents and environment. The former is defined in term of 1) state, 2) observations, 3) set of actions, and 4) behaviour. In YODA, observations are provided by the system.
+A [YODA model](https://ieeexplore.ieee.org/abstract/document/9935092) is an agent description language where the focus is on the intercommunication between agents and environment. The former is defined in term of 1) state, 2) observations, 3) set of actions, and 4) behaviour. In YODA, observations are provided by the system, which acts a first-class citizen and allows the agents to communicate between each other.
 
+YODA can be used to model scenarios where agents require to interact with a supervisor and are able to decide themselves which action should be performed in order to reach the goal.
 
 ***
 # Examples
