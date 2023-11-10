@@ -4,7 +4,7 @@
   * [Sibilla Shell](https://github.com/quasylab/sibilla/wiki/Sibilla-Shell)
   * [Sibilla Python](https://github.com/quasylab/sibilla/wiki/Sibilla-Python)
   * [Sibilla Docker](https://github.com/quasylab/sibilla/wiki/Sibilla-Docker)
-* [Specification Models](https://github.com/quasylab/sibilla/wiki/Sibilla-Specification-Languages)
+* [Specification Languages](https://github.com/quasylab/sibilla/wiki/Sibilla-Specification-Languages)
   * [LIO](https://github.com/quasylab/sibilla/wiki/LIO)
   * [Population Models](https://github.com/quasylab/sibilla/wiki/Population-Model)
   * [SLAM](https://github.com/quasylab/sibilla/wiki/SLAM)
