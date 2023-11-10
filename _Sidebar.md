@@ -9,6 +9,6 @@
   * [Population Models](https://github.com/quasylab/sibilla/wiki/Population-Model)
   * [SLAM](https://github.com/quasylab/sibilla/wiki/SLAM)
   * [YODA](https://github.com/quasylab/sibilla/wiki/YODA)
-* [Multi-threading simulation](https://github.com/quasylab/sibilla/wiki/Multi-threading)
+* [Multi-threading simulation](https://github.com/quasylab/sibilla/wiki/Multi-threading-simulation)
 * [How to add a new Specification Language](https://github.com/quasylab/sibilla/wiki/How-to-add-a-new-Specification-Language)
 * [Paper about Sibilla](https://github.com/quasylab/sibilla/wiki/Paper-about-Sibilla)
