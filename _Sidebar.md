@@ -1,6 +1,5 @@
 * [Home Page](https://github.com/quasylab/sibilla/wiki)
 * [How to Install](https://github.com/quasylab/sibilla/wiki/How-to-Install)
-* [How to add a new Specification Language](https://github.com/quasylab/sibilla/wiki/How-to-add-a-new-Specification-Language)
 * [Work with Sibilla](https://github.com/quasylab/sibilla/wiki/Work-with-Sibilla)
   * [Sibilla Shell](https://github.com/quasylab/sibilla/wiki/Sibilla-Shell)
   * [Sibilla Python](https://github.com/quasylab/sibilla/wiki/Sibilla-Python)
@@ -11,4 +10,5 @@
   * [SLAM](https://github.com/quasylab/sibilla/wiki/SLAM)
   * [YODA](https://github.com/quasylab/sibilla/wiki/YODA)
 * [Multi-threading simulation](https://github.com/quasylab/sibilla/wiki/Multi-threading)
+* [How to add a new Specification Language](https://github.com/quasylab/sibilla/wiki/How-to-add-a-new-Specification-Language)
 * [Paper about Sibilla](https://github.com/quasylab/sibilla/wiki/Paper-about-Sibilla)
