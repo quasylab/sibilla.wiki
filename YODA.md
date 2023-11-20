@@ -80,3 +80,22 @@ environment:
     Robot[ x = 9 ; y = 0 ; ]
  end
 ```
+
+#### Parameters
+Parameters are values that can be changed even after the model has been loaded. In the Robotic model, we have:
+
+```
+param height = 10;
+param width = 10;
+param no = 10;
+param na = 3;
+```
+where `height` and `width` are respectively the height and the width of the grid (both set to 10), `no` is the number of obstacles that will be placed in the environment, and `na` is the number of agents that will operate in the environment.
+
+#### Agents
+
+#### Elements
+
+#### Environment
+
+#### Configuration
