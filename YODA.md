@@ -4,6 +4,14 @@ A [YODA model](https://ieeexplore.ieee.org/abstract/document/9935092) is an agen
 
 YODA can be used to model scenarios where agents are required to interact with a supervisor and are able to decide themselves which action should be performed in order to reach the goal.
 
+Each YODA model consists of a sequence of elements declaring:
+* _Constants and model parameters_;
+* _Agents declaration_;
+* _Scene elements_;
+* _Environment_;
+* _System configurations_;
+* _Measures_.
+
 ***
 # Examples
 In this section, we can find different examples that show how YODA models work.
