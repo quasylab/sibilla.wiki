@@ -5,20 +5,122 @@ A [YODA model](https://ieeexplore.ieee.org/abstract/document/9935092) is an agen
 YODA can be used to model scenarios where agents are required to interact with a supervisor and are able to decide themselves which action should be performed in order to reach the goal.
 
 Each YODA model consists of a sequence of elements declaring:
-* _Constants and model parameters_;
-* _Agents declaration_;
-* _Scene elements_;
-* _Environment_;
-* _System configurations_;
+* _[Constants](https://github.com/quasylab/sibilla/wiki/YODA#constants) and [model parameters](https://github.com/quasylab/sibilla/wiki/YODA#parameters)_;
+* _[Agents declaration](https://github.com/quasylab/sibilla/wiki/YODA#agents)_;
+* _[Scene elements](https://github.com/quasylab/sibilla/wiki/YODA#elements)_;
+* _[Environment](https://github.com/quasylab/sibilla/wiki/YODA#environment)_;
+* _[System configurations](https://github.com/quasylab/sibilla/wiki/YODA#configuration)_;
 * _Measures_.
 
 
-## Model Explanation
-
-A Robotic model can be described in Sibilla, using YODA, as follows:
+## Parameters
+Parameters are values that can be changed even after the model has been loaded. In the Robotic model, we have:
 
 ```
+param no = 10;
+param na = 3;
+```
+where `no` is the number of obstacles that will be placed in the environment, and `na` is the number of agents that will operate in the environment.
 
+## Constants
+Constants are used to associate specific values to names, and can not be changed when the model is loaded. In the Robotic model, we have:
+```
+const height = 10;
+const width = 10;
+```
+where `height` and `width` are respectively the height and the width of the grid (both set to 10).
+
+## Agents
+The agent declaration is the main component of a YODA model and is declared in the following manner:
+```
+agent <agentName> =
+    <stateDeclaration>
+    <featuresDeclaration>
+    <observationsDeclaration>
+    <actionsDeclaration>
+    <behaviourDeclaration>
+end
+```
+Now we see in detail each declaration of the agent.
+
+### Agent State
+The state represents the inner knowledge of the agent and is declared as follows:
+```
+state: 
+    (<nameDeclaration;>)*
+```
+The component is preceded by the keyword `state` and the `nameDeclaration` is used to declare a variable, its type, and the default value.
+
+In the Robotic Scenario, the agent state can be declared as follows:
+```
+state:
+    int dirx = 0; int diry = 0;
+```
+In this example we can highlight the direction of the agent on both axes.
+
+### Agent Features
+The features are used to declare the external information of an agent, meaning that are not under its control. The syntax is the same as the state declaration, but the keyword `features` is used.
+
+A robot may consider as its features the position it has inside the environment, as follows:
+```
+features:
+    int x = 0; int y = 0;
+```
+
+### Agent Observations
+Observations refers to the capacity of the agents to sense its surroundings. The syntax is the same as the state declaration, but the keyword `observations` is used.
+
+In the Robotic Scenario, the robot can observe its closer cells and can recognise if it has reached the goal area. The declaration can be the following:
+
+```
+observations:
+    bool north = false; bool south = false; 
+    bool east = false; bool west = false; 
+    bool goal = false;
+```
+
+### Agent Actions
+
+```
+actions :
+    moveNorth [ dirx <- 0; diry <- 1;]
+    moveSouth [ dirx <- 0; diry <- -1;]
+    moveEast [ dirx <- 1; diry <- 0;]
+    moveWest [ dirx <- -1; diry <- 0;]
+    stop [ dirx <- 0; diry <- 0; ]
+```
+
+### Agent Behaviour
+
+
+```
+behaviour :
+    when goal -> [ stop: 1 ]
+    orwhen !north -> [ moveNorth: 1 ]
+    orwhen !east -> [ moveEast: 1 ]
+    orwhen !west -> [ moveWest: 1 ]
+    otherwise [ stop: 1 ]
+```
+
+## Elements
+Elements in YODA represent those entities that are static and don't perform any operation. They can be declared as follows:
+```
+element <elementName> = 
+    (<nameDeclaration>;)*
+end
+```
+where `<elementName>` is the name of the element, while `<nameDeclaration>` is used to declare a field variable.
+
+In the Robotic Scenario case, we can declare an Obstacle as an element that has both positions x and y. The initial value is set to 0.
+
+```
+element Obstacle =
+    int posx = 0; int posy = 0;
+end
+```
+
+## Environment
+```
 environment:
     sensing :
         Robot [
@@ -34,63 +136,18 @@ environment:
            y <- y + diry;
         ]
  end
-
- configuration Main :
-    for ox sampled distinct 5 time from U[0, width] do
-       Obstacle[ posx = ox; posy = 7; ]
-    endfor
-    Robot[ x = 9 ; y = 0 ; ]
- end
 ```
-
-## Parameters
-Parameters are values that can be changed even after the model has been loaded. In the Robotic model, we have:
-
-```
-param height = 10;
-param width = 10;
-param no = 10;
-param na = 3;
-```
-where `height` and `width` are respectively the height and the width of the grid (both set to 10), `no` is the number of obstacles that will be placed in the environment, and `na` is the number of agents that will operate in the environment.
-
-## Agents
-```
-agent Robot =
-    state:
-        int dirx = 0; int diry = 0;
-    features:
-        int x = 0; int y = 0;
-    observations:
-        bool north = false; bool south = false; 
-        bool east = false; bool west = false; 
-        bool goal = false;
-    actions :
-        moveNorth [ dirx <- 0; diry <- 1;]
-        moveSouth [ dirx <- 0; diry <- -1;]
-        moveEast [ dirx <- 1; diry <- 0;]
-        moveWest [ dirx <- -1; diry <- 0;]
-        stop [ dirx <- 0; diry <- 0; ]
-    behaviour :
-        when goal -> [ stop: 1 ]
-        orwhen !north -> [ moveNorth: 1 ]
-        orwhen !east -> [ moveEast: 1 ]
-        orwhen !west -> [ moveWest: 1 ]
-        otherwise [ stop: 1 ]
-end
-```
-
-## Elements
-Elements in YODA repre
-```
-element Obstacle =
-    int posx = 0; int posy = 0;
-end
-```
-
-## Environment
 
 ## Configuration
+
+```
+configuration Main :
+   for ox sampled distinct 5 time from U[0, width] do
+      Obstacle[ posx = ox; posy = 7; ]
+   endfor
+   Robot[ x = 9 ; y = 0 ; ]
+end
+```
 
 ***
 # Examples
