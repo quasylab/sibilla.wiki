@@ -11,4 +11,4 @@
   * [SLAM](https://github.com/quasylab/sibilla/wiki/SLAM)
 * [Multi-threading simulation](https://github.com/quasylab/sibilla/wiki/Multi-threading-simulation)
 * [How to add a new Specification Language](https://github.com/quasylab/sibilla/wiki/How-to-add-a-new-Specification-Language)
-* [Paper about Sibilla](https://github.com/quasylab/sibilla/wiki/Paper-about-Sibilla)
+* [Papers about Sibilla](https://github.com/quasylab/sibilla/wiki/Paper-about-Sibilla)
