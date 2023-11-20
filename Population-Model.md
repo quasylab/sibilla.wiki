@@ -72,7 +72,23 @@ Constants are used to associate specific values to names, and can not be changed
 In the SEIR model, we identify four species: S (Susceptibles), E (Exposed), I (Infected), and R (Recovered). Here, we just need to declare the species with the proper keyword and the name of it. Species will be initialised later.  
 
 #### Rules
-Rules are used to describe
+Rules are used to describe the dynamics of the system. The simplest form we can declare a rule is described as follows:
+
+```
+rule <rulename> {
+    <species>(|<species>)* -[ <exp> ]-> <species>(|<species>)*
+}
+```
+
+where `<rulename>` is the name to identify the rule, `<species>` refers to one of the species previously declared, and `<expr>` is the expression used to compute the rule rate.
+
+The expression rates are built by using standard mathematical operators (the full list is available in the corresponding grammar file) and two special characters: %X and #X. The first one is used to return the _fraction of agents of species X_, while the second symbol is to declare the _number of agents of species X_. In the `infection` rule, we can see these symbols used:
+
+```
+rule infection {
+    S|I -[ #S*%I*lambdaMeet*probInfection ]-> I|I
+}
+```
 
 #### System
 System initialisation declarations are described in the following form:
