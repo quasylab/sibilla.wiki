@@ -10,8 +10,7 @@ Currently two kinds of implementation are considered:
 In the following the performance of [SEIR Scenario](https://github.com/quasylab/sibilla/wiki/Population-Model) with different parameters and simulation managers are considered.  
 We let the population size varies from _10_ to _1000_ individuals and the number of simulation runs ranging in _1_, _10_, _100_, _1000_.
 
-The experiments are conducted on a MacBook Pro having _32Gb_ of RAM and a _2,3 GHz 8-Core Intel Core i9_.
-
+The experiments are conducted on a MacBook Pro having _32Gb_ of RAM and a _2,3 GHz 8-Core Intel Core i9_. Tests can be replicated by using the class [SimulationManagerTest](https://github.com/quasylab/sibilla/blob/master/core/runtime/src/test/java/it/unicam/quasylab/sibilla/core/runtime/SimulationManagerTest.java).
 
 
 ## Sequential
@@ -94,7 +93,7 @@ When can observe that if we increase the size of the pool, while remaining under
 ## ThreadSimulationManager and Cached Threads Pool
 
 We can considered different Executors like, for instance, the [CachedThreadPool](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/Executors.html#newCachedThreadPool--). This is a thread pool that creates new threads as needed, but will reuse previously constructed threads when they are available. These pools will typically improve the performance of programs that execute many short-lived asynchronous tasks. 
-We can observe that, in this case, this configuration outperforms the one based on sequential manager. However, it is worst than  the one based on FixedThreadPool.
+We can observe that, in this case, this configuration outperforms both the sequential manager and the ThreadSimulationManager based on FixedThreadPool.
 
 |      | 10    | 100   | 1000  | 
 |------|-------|-------|-------|
@@ -107,7 +106,7 @@ We can observe that, in this case, this configuration outperforms the one based 
 
 ## ThreadSimulationManager and Work Stealing Pool
 
-Better performance can be obtained by using a [WorkStealingPool](). This is a thread pool that maintains enough threads to support the given parallelism level guaranteed by the hosting machine, and may use multiple queues to reduce contention.
+Another option is the use of  [WorkStealingPool](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/Executors.html#newWorkStealingPool--). This is a thread pool that maintains enough threads to support the given parallelism level guaranteed by the hosting machine, and may use multiple queues to reduce contention. We can observe that, by using this kind of executor service the performance are not better than the one obtained in the previous case by using cached thread pool, even if the two results are similar.  
 
 |      | 10    | 100   | 1000  | 
 |------|-------|-------|-------|
