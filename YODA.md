@@ -211,6 +211,7 @@ In this section, we can find different examples that show how YODA models work.
 
 The available case studies are:
 * [_Robotic Scenario_](https://github.com/quasylab/sibilla/wiki/YODA#robotic-scenario): a model where robots have to reach a goal area while avoiding obstacles.
+* [_Flock_](https://github.com/quasylab/sibilla/wiki/YODA#flock): a model representing the behaviour of a flock.
 
 ## Robotic Scenario
 In our Robotic Scenario, a robot (the agent) has to reach a goal area located on the opposite side of its starting row. 
@@ -220,3 +221,13 @@ The robot moves inside a grid environment while avoiding obstacles randomly dist
 In this case, the robot has a non-deterministic behaviour and when an obstacle is met, it may equally decide to go to its right or left. Otherwise, the robot will keep moving forward.
 
 The example is available at [the following link](https://colab.research.google.com/drive/1-mf7h9-Qps3_da_TpY_hAW9IRvbGuyef?usp=sharing).
+
+## Flock
+
+The model represents the behaviour of a _Flock_, or a group of birds moving around without getting dispersed.
+
+This behaviour has been originally described by Reynolds in ["Flocks, herds and schools: A distributed behavioral model"](https://dl.acm.org/doi/abs/10.1145/37401.37406).
+
+Our version slightly differs from the original one, even if the main three policies (alignment, cohesion, and separation) are preserved. In fact, our model is based on a mean point extracted from the position of all the birds.
+
+The example is available at [the following link](https://colab.research.google.com/drive/1nyTMYBbMq0sV3W1aBBktqzj_E_RClhvv?usp=sharing)
