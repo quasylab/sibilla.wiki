@@ -88,7 +88,7 @@ The model has been initially described in ["A synthetic oscillatory network of t
 
 In our specification, six species are declared: three are different _mRNA_ segments, while the other three are the proteins produced by each segment. To better represent transitions, a specific species, named "VOID", is used to define the rules related to degradation, translations and transcription of mRNA segments and proteins.
 
-The example is available at [the following link](https://colab.research.google.com/drive/1duZfl6Cbyw0a_laZKMMspdgrWRTGYivh?usp=sharing).
+The example is available at [the following link](https://colab.research.google.com/drive/1PVo3KE7loAVPTIB_1eBVRZNECWMj9a6V?usp=sharing).
 
 ## Predator-Prey
 
