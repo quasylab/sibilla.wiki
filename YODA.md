@@ -212,6 +212,7 @@ In this section, we can find different examples that show how YODA models work.
 The available case studies are:
 * [_Robotic Scenario_](https://github.com/quasylab/sibilla/wiki/YODA#robotic-scenario): a model where robots have to reach a goal area while avoiding obstacles.
 * [_Flock_](https://github.com/quasylab/sibilla/wiki/YODA#flock): a model representing the behaviour of a flock.
+* [_FinderBot_](https://github.com/quasylab/sibilla/wiki/YODA#finderbot): a model composed of a group of finders looking for a target.
 
 ## Robotic Scenario
 In our Robotic Scenario, a robot (the agent) has to reach a goal area located on the opposite side of its starting row. 
@@ -231,3 +232,9 @@ This behaviour has been originally described by Reynolds in ["Flocks, herds and 
 Our version slightly differs from the original one, even if the main three policies (alignment, cohesion, and separation) are preserved. In fact, our model is based on a mean point extracted from the position of all the birds.
 
 The example is available at [the following link](https://colab.research.google.com/drive/1nyTMYBbMq0sV3W1aBBktqzj_E_RClhvv?usp=sharing)
+
+## FinderBot
+
+
+
+The example is available at [the following link](https://colab.research.google.com/drive/1GwmWuUwhmN6slH-Oyk4CjpOas2rNcqTg?usp=sharing)
