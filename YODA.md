@@ -235,6 +235,10 @@ The example is available at [the following link](https://colab.research.google.c
 
 ## FinderBot
 
+The model represents the behaviour of a group of searcher looking for a target close in the nearby.
 
+The model takes inspiration from scenarios like rescuers looking for an [injured person](https://ieeexplore.ieee.org/document/5069840) or robot  gardeners searching for an [invasive grass](https://www.sciencedirect.com/science/article/abs/pii/S0921889022002111?via%3Dihub).
+
+In the example, we allow the finders to move randomly until they find the target. In that case, they need to reach the mean position of all the finders that have reached the objective.
 
 The example is available at [the following link](https://colab.research.google.com/drive/1GwmWuUwhmN6slH-Oyk4CjpOas2rNcqTg?usp=sharing)
