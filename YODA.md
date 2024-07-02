@@ -231,7 +231,7 @@ This behaviour has been originally described by Reynolds in ["Flocks, herds and 
 
 Our version slightly differs from the original one, even if the main three policies (alignment, cohesion, and separation) are preserved. In fact, our model is based on a mean point extracted from the position of all the birds.
 
-The example is available at [the following link](https://colab.research.google.com/drive/1nyTMYBbMq0sV3W1aBBktqzj_E_RClhvv?usp=sharing)
+The example is available at [the following link](https://colab.research.google.com/drive/1nyTMYBbMq0sV3W1aBBktqzj_E_RClhvv?usp=sharing).
 
 ## FinderBot
 
@@ -241,4 +241,14 @@ The model takes inspiration from scenarios like rescuers looking for an [injured
 
 In the example, we allow the finders to move randomly until they find the target. In that case, they need to reach the mean position of all the finders that have reached the objective.
 
-The example is available at [the following link](https://colab.research.google.com/drive/1GwmWuUwhmN6slH-Oyk4CjpOas2rNcqTg?usp=sharing)
+The example is available at [the following link](https://colab.research.google.com/drive/1GwmWuUwhmN6slH-Oyk4CjpOas2rNcqTg?usp=sharing).
+
+## SEIR
+
+The model represents an epidemic scenario.
+
+The agents roam in a certain area and initially are divided in two categories: susceptible and infected. The latter can infect the others. 
+
+TODO
+
+The example is available at [the following link](https://colab.research.google.com/drive/1K6iMj_4elG2cBcT-HTAP6_0YQlgXMRJ5?usp=sharing).
