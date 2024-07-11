@@ -252,3 +252,9 @@ The agents roam in a certain area and initially are divided in two categories: s
 TODO
 
 The example is available at [the following link](https://colab.research.google.com/drive/1K6iMj_4elG2cBcT-HTAP6_0YQlgXMRJ5?usp=sharing).
+
+## Red-Blue
+
+The model represents a scenario where agents can be part of a red party or blue one.
+
+The example is available at [the following link](https://colab.research.google.com/drive/1G67MHP0a6PL3eNqim4wTCNhRq38OgD1y?usp=sharing).
