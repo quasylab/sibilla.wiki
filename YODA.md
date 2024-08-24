@@ -1,19 +1,43 @@
-Sibilla provides a module that simplifies the specification of YODA models.
+This page provides a companion for starting using YODA and its tools.
 
-A [YODA model](https://ieeexplore.ieee.org/abstract/document/9935092) is an agent description language where the focus is on the intercommunication between agents and the environment. The former is defined in terms of 1) state, 2) observations, 3) set of actions, and 4) behaviour. In YODA, observations are provided by the system, which acts as a first-class citizen and allows the agents to communicate with each other.
+[YODA](https://ieeexplore.ieee.org/abstract/document/9935092) (Yet anOther agent Description lAnguage) is a description language conceived to support specification and analysis of Multi-Agent Systems. The language permits describing both the behaviour of agents and the dynamics of the enclosing environment.
 
-YODA can be used to model scenarios where agents are required to interact with a supervisor and are able to decide themselves which action should be performed in order to reach the goal.
+YODA has been conceived with the idea that agents may not have access to environmental information, directly update their state or communicate with others. We stress the relationship between agents and the environment, promoting the latter to a ``first-class citizen" and giving a central role in defining the global system.
 
-Each YODA model consists of a sequence of elements declaring:
-* _[Constants](https://github.com/quasylab/sibilla/wiki/YODA#constants) and [model parameters](https://github.com/quasylab/sibilla/wiki/YODA#parameters)_;
-* _[Agents declaration](https://github.com/quasylab/sibilla/wiki/YODA#agents)_;
-* _[Scene elements](https://github.com/quasylab/sibilla/wiki/YODA#elements)_;
+This companion page is divided as follows:
+* _[Specification Language](https://github.com/quasylab/sibilla/wiki/YODA#specification-language)_
+* _[Start Simulating](https://github.com/quasylab/sibilla/wiki/YODA#start-simulating)_
+* _[Examples](https://github.com/quasylab/sibilla/wiki/YODA#examples)_
+
+# Specification Language
+
+The YODA specification language allows the designer to model agent-based systems.
+To help the reader, we include a brief snippet of a running example based on a robotic scenario after the corresponding general syntactic declaration.
+
+Each YODA model may consist of a sequence of elements declaring:
+* _[Constants and Parameters]()_;
+* _[Functions]()_;
+* _[Agents](https://github.com/quasylab/sibilla/wiki/YODA#agents)_;
+* _[Scene Elements](https://github.com/quasylab/sibilla/wiki/YODA#elements)_;
 * _[Environment](https://github.com/quasylab/sibilla/wiki/YODA#environment)_;
-* _[System configurations](https://github.com/quasylab/sibilla/wiki/YODA#configuration)_;
-* _Measures_.
+* _[System Configurations](https://github.com/quasylab/sibilla/wiki/YODA#configuration)_;
+* _[Measures and Predicates]()_.
 
 
-## Parameters
+## Constants and Parameters
+
+_Constants_ and _Parameters_ permit associating names with values that can be reused in the other
+parts of the model.
+
+Syntax of constants and parameters declarations is the following:
+```
+param <name> = <expr> ;
+const <name> = <expr> ;
+```
+
+Both require the proper keyword. The syntactic category `<name>` refers to names, while `<expr>` is for the expressions.
+
+### Parameters
 Parameters are values that can be changed even after the model has been loaded. In the Robotic model, we have:
 
 ```
@@ -22,7 +46,7 @@ param na = 3;
 ```
 where `no` is the number of obstacles that will be placed in the environment, and `na` is the number of agents that will operate in the environment.
 
-## Constants
+### Constants
 Constants are used to associate specific values to names, and can not be changed when the model is loaded. In the Robotic model, we have:
 ```
 const height = 10;
@@ -30,11 +54,37 @@ const width = 10;
 ```
 where `height` and `width` are respectively the height and the width of the grid (both set to 10).
 
+## Functions
+Functions are used to reduce the lineof codes and to modularise the code.
+
+The syntax is the following:
+
+```
+let <name> (<type> <name>, ... , <type> <name>) =
+    <functionStatement >
+end
+```
+
+A function has a name and a (possibly empty) list of arguments. Following a functional approach, the body of a function can be a `return`, an `if then else`, or a `let` in statement.
+
+In the Robotic Scenario, we can imagine the following function:
+
+```
+let distance(real x1, real y1, real x2, real y2) =
+    let dx = x1-x2
+    and dy = y1-y2
+    in
+        return sqrt(pow(dx,2)+pow(dy,2))
+end
+```
+
+This function allows to calculate the distance value between two coordinates.
+
 ## Agents
 The agent declaration is the main component of a YODA model and is declared in the following manner:
 ```
 agent <agentName> =
-    <stateDeclaration>
+    <conditionsDeclaration>
     <featuresDeclaration>
     <observationsDeclaration>
     <actionsDeclaration>
@@ -43,13 +93,13 @@ end
 ```
 Now we see in detail each declaration of the agent.
 
-### Agent State
+### Agent Conditions
 The state represents the inner knowledge of the agent. The state is fully under the control of the agent and can be modified by it. This construct is declared as follows:
 ```
-state: 
-    (<nameDeclaration;>)*
+conditions: 
+    (<type> <name> = <expr>;)*
 ```
-The component is preceded by the keyword `state` and the `nameDeclaration` is used to declare a variable, its type, and the default value.
+The component is preceded by the keyword `conditions` and we declare in the body the type, the variable name and the default value.
 
 In the Robotic Scenario, the agent state can be declared as follows:
 ```
@@ -82,9 +132,9 @@ observations:
 ### Agent Actions
 Actions are used to allow agents to step into the next state. In this construct, we need to declare how the state fields are modified when a certain action is performed. Each action should be declared in the following manner:
 ```
-<actionName> [(<stateFieldName> <- <expr>;)*]
+<actionName> [(<name> <- <expr>;)*]
 ```
-The `<actionName>` is the identifier of the action that will be called later in the behaviour. The `<stateFieldName>` corresponds to one of the available fields in the state, which should be assigned with an `<expr>` of the proper type.
+The `<actionName>` is the identifier of the action that will be called later in the behaviour. The `<name>` corresponds to one of the available fields in the conditions, which should be assigned with an `<expr>` of the proper type.
 
 Robots may act as declared below:
 ```
@@ -100,31 +150,32 @@ Considering the grid spaces as integer values, the agent is allowed only to move
 ### Agent Behaviour
 The behaviour is the core of the agent and is composed of a set of conditions returning a certain action. In this construct, we can consider both observation and state fields because these are intrinsically known by the agent. The syntax can be declared in the following manner:
 ```
-when <boolExpr> -> [ <actionName> : <weightExpr> ]
-(orwhen <boolExpr> -> [ <actionName> : <weightExpr> ])*
-otherwise [ <actionName> : <weightExpr> ]
+when <guardExpr> -> [ (<actionName> : <weightExpr>;)* ]
+(orwhen <guardExpr> -> [ (<actionName> : <weightExpr>;)* ])*
+otherwise [ (<actionName> : <weightExpr>;)* ]
 ```
-The rules must have one of the three keywords at the beginning (`when` if it is the first rule, `orwhen` from the second rule, and `otherwise` the default one). Then, apart from the default rule, a boolean condition `boolExpr` has to be declared. Finally, between the square brackets, an existing action, along with a weight, must be pointed.
+The rules must have one of the three keywords at the beginning (`when` if it is the first rule, `orwhen` from the second rule, and `otherwise` the default one). Then, apart from the default rule, a boolean condition `guardExpr` has to be declared. Finally, between the square brackets, an existing action, along with a weight, must be pointed.
 
 In the Robotic scenario, the behaviour of a robot can be written in the following way:
 ```
 behaviour :
-    when goal -> [ stop: 1 ]
-    orwhen !north -> [ moveNorth: 1 ]
-    orwhen !east -> [ moveEast: 1 ]
-    orwhen !west -> [ moveWest: 1 ]
-    otherwise [ stop: 1 ]
+    when goal -> [ stop: 1; ]
+    orwhen !north -> [ moveNorth: 1; ]
+    orwhen north -> [ moveEast: 0.5; moveWest: 0.5; ]
+    orwhen north && east -> [ moveWest: 1; ]
+    orwhen north && west -> [ moveEast: 1; ]
+    otherwise [ stop: 1; ]
 ```
 In case the agent has reached the goal area, it will stop moving. The agent tries to move north until it finds an obstacle: in that case, it will try to turn left, and finally turn right. If any of these movements are not possible, the default condition is applied, stopping the robot.
 
 ## Elements
 Elements in YODA represent those entities that are static and don't perform any operation. They can be declared as follows:
 ```
-element <elementName> = 
-    (<nameDeclaration>;)*
+element <name> = 
+    (<type> <name> = <expr>;)*
 end
 ```
-where `<elementName>` is the name of the element, while `<nameDeclaration>` is used to declare a field variable.
+
 
 In the Robotic Scenario case, we can declare an Obstacle as an element that has both positions x and y. The initial value is set to 0.
 
@@ -142,7 +193,7 @@ environment :
     sensing :
         (<agentName>[<sensingFunction>])*
     dynamic : 
-        (<agentName>[<sensingFunction>])*
+        (<agentName>[<dynamicFunction>])*
 end
 ```
 ### Sensing Function
@@ -151,6 +202,8 @@ In the sensing function, we update each observation of each agent previously dec
 <observationName> <- <expr>;
 ```
 The `<observationName>` contains a variable that has been already declared in the agent observations set, while the `<expr>` is a value belonging to the same type of the corresponding observation.
+
+In this context, we can take advantage of group expressions. These allow us to perform calculations on a group of agents that fall under certain guards.
 
 Given the previous robot specification, we can write the respective sensing function in the following way:
 
@@ -169,7 +222,7 @@ The cardinal observations are set to true if there is an obstacle in the positio
 
 ### Dynamics Evolution
 
-Dynamics evolution refers to a function that updates the features of each agent. The syntax for each update is the same as the one seen in the sensing function.
+Dynamics evolution refers to a function that updates the features of each agent. The syntax for each update is similar to the one seen in the sensing function. 
 
 In the case of the Robotic Scenario, a Robot can update its position:
 ```
@@ -205,14 +258,84 @@ For this example, we initialise a single agent by assigning the initial position
 
 It should be noted that the other attributes of agents are not initialised, thus the values will be the default ones.
 
+## Measures and Predicates
+
+Measures are functions that collect data and analyse system behaviour. A predicate is a boolean expression that can be evaluated either at a global or local level.
+
+The syntax for both categories is the following:
+```
+measure <name> = <expr> 
+(local)? predicate <name> = <expr> 
+```
+
+In the robotic scenario, these two functions can be used to define the following examples:
+```
+measure inGoalArea = #Robot[it.goal];
+predicate success = %Robot[it.goal] ==  1;
+```
+
+***
+
+# Start Simulating
+
+Once we defined our model, we can simulate it using Sibilla functionalities.
+
+Before using Sibilla simulation features, the user should install it by following the guide on the [following link](https://github.com/quasylab/sibilla/wiki/How-to-Install).
+
+To start simulating YODA scenarios, we need first a _trace specification_.
+
+## Trace Specification
+
+A trace specification is a simple text file where we can declare which tracing variable should be associated with those from the specificied model.
+
+The trace variables are:
+
+* _x_, representing the x-axis;
+* _y_, representing the y-axis;
+* _z_, representing the z-axis;
+* _direction_, representing the angle (in Sequit is based on the y-axis);
+* _shape_, representing a visualisation via an image or a model;
+* _colour_, representing different states.
+
+In the case of the robotic scenario, a trace specification example is the following:
+```
+shape = square;
+colour = {
+    when goal : green;
+    otherwise : red;
+}
+```
+
+Here, we assigned only the shape, which will be always a square, and the colour, which will turn green when the goal agent observation variable is set to true.
+The other trace variable are not declared: in this case we assume that the simulation takes the variable in the model specified with same name, or the default value is always assigned.
+
+## Perform Simulation
+
+Sibilla is equipped with a native shell that can be used to interact with the simulation tool.
+The How-to-start guide, with the full commands list, is available at the [following link](https://github.com/quasylab/sibilla/wiki/Sibilla-Shell).
+
+To simulate the robotic scenario, we can use the following list of commands:
+
+```
+module "yoda"                               
+load "robotic.yoda"                             
+init "Main"                                 
+deadline 100                                
+trace "robotic.trc" in "./results" h = true 
+```
+The command `module` identifies the type of language we are dealing with. With `load`, we decide which is the file that should be loaded. The command `init` detect the initial configuration inside the specification. The `deadline` sets the duration of the simulation. Finally, the `trace` command start a single simulation run, using the specified trace file. This last command produces a .csv file for each loaded agent and the user can decide to attach the header or not.
+
+
 ***
 # Examples
-In this section, we can find different examples that show how YODA models work.
+In this section, we can find different examples that show how YODA models work. It should be noted that all the examples are available on Google Colab notebooks.
 
 The available case studies are:
 * [_Robotic Scenario_](https://github.com/quasylab/sibilla/wiki/YODA#robotic-scenario): a model where robots have to reach a goal area while avoiding obstacles.
 * [_Flock_](https://github.com/quasylab/sibilla/wiki/YODA#flock): a model representing the behaviour of a flock.
 * [_FinderBot_](https://github.com/quasylab/sibilla/wiki/YODA#finderbot): a model composed of a group of finders looking for a target.
+* [_SEIR_](https://github.com/quasylab/sibilla/wiki/YODA#seir): a model based on an epidemic scenario.
+* [_Red-Blue_](https://github.com/quasylab/sibilla/wiki/YODA#red-blue): a model about consensus protocols.
 
 ## Robotic Scenario
 In our Robotic Scenario, a robot (the agent) has to reach a goal area located on the opposite side of its starting row. 
@@ -245,16 +368,20 @@ The example is available at [the following link](https://colab.research.google.c
 
 ## SEIR
 
-The model represents an epidemic scenario.
+The model represents an [epidemic scenario](https://www.sciencedirect.com/science/article/abs/pii/0025556495927565).
 
 The agents roam in a certain area and initially are divided in two categories: susceptible and infected. The latter can infect the others. 
 
-TODO
+In this model, we consider three distinct states: healthy, exposed, and infected. The agent can cycle through these three states until the end of the simulation.
 
 The example is available at [the following link](https://colab.research.google.com/drive/1K6iMj_4elG2cBcT-HTAP6_0YQlgXMRJ5?usp=sharing).
 
 ## Red-Blue
 
 The model represents a scenario where agents can be part of a red party or blue one.
+
+This example is used to mimic [consensus dynamics](https://link.springer.com/article/10.1007/s10462-021-10097-x), which can refer to different algorithms and formalisms.
+
+Our scenario consider only two states: red and blue. The agent can assume only one of the two at any time and they change side if there are more agents of its same party.
 
 The example is available at [the following link](https://colab.research.google.com/drive/1G67MHP0a6PL3eNqim4wTCNhRq38OgD1y?usp=sharing).
