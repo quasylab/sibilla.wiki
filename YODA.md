@@ -15,13 +15,13 @@ The YODA specification language allows the designer to model agent-based systems
 To help the reader, we include a brief snippet of a running example based on a robotic scenario after the corresponding general syntactic declaration.
 
 Each YODA model may consist of a sequence of elements declaring:
-* _[Constants and Parameters]()_;
-* _[Functions]()_;
+* _[Constants and Parameters](https://github.com/quasylab/sibilla/wiki/YODA#constants-and-parameters)_;
+* _[Functions](https://github.com/quasylab/sibilla/wiki/YODA#functions)_;
 * _[Agents](https://github.com/quasylab/sibilla/wiki/YODA#agents)_;
 * _[Scene Elements](https://github.com/quasylab/sibilla/wiki/YODA#elements)_;
 * _[Environment](https://github.com/quasylab/sibilla/wiki/YODA#environment)_;
-* _[System Configurations](https://github.com/quasylab/sibilla/wiki/YODA#configuration)_;
-* _[Measures and Predicates]()_.
+* _[Configuration](https://github.com/quasylab/sibilla/wiki/YODA#configuration)_;
+* _[Measures and Predicates](https://github.com/quasylab/sibilla/wiki/YODA#measures-and-predicates)_.
 
 
 ## Constants and Parameters
