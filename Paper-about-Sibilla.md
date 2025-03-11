@@ -5,7 +5,7 @@ If you use Sibilla in any way in your research, please let us know by sending an
 If you want to cite Sibilla, please use the following .bibtex:
 ```
 @article{Sibilla2024,
-  author       = {Nicola Del Giudice and
+  author       = {Nicola {Del Giudice} and
                   Lorenzo Matteucci and
                   Michela Quadrini and
                   Aniqa Rehman and
