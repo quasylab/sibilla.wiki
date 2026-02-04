@@ -336,6 +336,7 @@ The available case studies are:
 * [_FinderBot_](https://github.com/quasylab/sibilla/wiki/YODA#finderbot): a model composed of a group of finders looking for a target.
 * [_SEIR_](https://github.com/quasylab/sibilla/wiki/YODA#seir): a model based on an epidemic scenario.
 * [_Red-Blue_](https://github.com/quasylab/sibilla/wiki/YODA#red-blue): a model about consensus protocols.
+* [_Indoor Air Quality_](https://github.com/quasylab/sibilla/wiki/YODA#indoor-air-quality): a model based on IoT devices measuring IAQ.
 
 ## Robotic Scenario
 In our Robotic Scenario, a robot (the agent) has to reach a goal area located on the opposite side of its starting row. 
