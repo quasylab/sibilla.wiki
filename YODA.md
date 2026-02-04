@@ -385,3 +385,13 @@ This example is used to mimic [consensus dynamics](https://link.springer.com/art
 Our scenario consider only two states: red and blue. The agent can assume only one of the two at any time and they change side if there are more agents of its same party.
 
 The example is available at [the following link](https://colab.research.google.com/drive/1G67MHP0a6PL3eNqim4wTCNhRq38OgD1y?usp=sharing).
+
+## Indoor Air Quality 
+
+The model represents a scenario where a set of IoT devices is measuring the Indoor Air Quality.
+
+The model includes also human agents that move inside the building and are responsible for the deterioration of the quality of rooms.
+
+This scenario represents in an abstract way how we can design IoT ecosystems and how such devices can be coordinated.
+
+The example is available at [the following link](https://colab.research.google.com/drive/128IMNM8ZS6xbkqIiW40rgr39687cm_uR?usp=sharing)
